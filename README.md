@@ -29,4 +29,4 @@ Akses:
 python manage.py seed
 
 ## Catatan
-Project ini masih dapat dikembangkan lebih lanjut sesuai kebutuhan akademik.
+Project ini masih dapat dikembangkan lebih lanjut sesuai kebutuhan akademik:3
