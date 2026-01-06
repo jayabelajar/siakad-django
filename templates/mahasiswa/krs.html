@@ -1,0 +1,72 @@
+{% extends "mahasiswa/base.html" %}
+{% block title %}KRS Online - SIAKAD{% endblock %}
+{% block header_title %}Kartu Rencana Studi{% endblock %}
+{% block header_subtitle %}Semester {{ semester }}{% endblock %}
+{% block content %}
+  <nav class="flex items-center gap-2 text-sm text-slate-500 mb-4">
+    <a href="{% url 'dashboard_mahasiswa' %}" class="hover:text-academic-600">Home</a>
+    <span>/</span>
+    <span class="text-slate-700 font-medium">KRS Online</span>
+  </nav>
+
+  {% if error %}
+    <div class="bg-red-50 border border-red-200 text-red-700 rounded-xl px-4 py-3 text-sm">{{ error }}</div>
+  {% endif %}
+
+  <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+    <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+      <div>
+        <p class="text-xs uppercase text-slate-500 font-semibold">Total SKS</p>
+        <h3 class="text-2xl font-bold text-slate-800">{{ krs.total_sks }} <span class="text-base font-normal text-slate-400">/ {{ krs.batas_sks }}</span></h3>
+      </div>
+      <form method="post" class="flex flex-col md:flex-row gap-3">
+        {% csrf_token %}
+        <select id="kelas_id" name="kelas_id" required class="px-3 py-2 rounded-lg border border-slate-200 bg-slate-50 focus:outline-none focus:ring-2 focus:ring-academic-500 text-sm min-w-[260px]">
+          {% for k in kelas_list %}
+            <option value="{{ k.id }}">
+              {{ k.matkul.kode }} - {{ k.matkul.nama }} ({{ k.matkul.sks }} SKS) | Kelas {{ k.nama_kelas }} | Kuota: {{ k.kuota }} | Terisi: {{ k.terisi }} | Sisa: {{ k.sisa_kuota }}
+            </option>
+          {% endfor %}
+        </select>
+        <button type="submit" class="px-4 py-2 bg-academic-600 text-white rounded-lg text-sm font-semibold hover:bg-academic-700 transition shadow-sm">Ambil</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+    <div class="px-6 py-4 border-b border-slate-100 flex justify-between items-center bg-slate-50/50">
+      <h3 class="font-bold text-slate-800">Mata Kuliah Diambil</h3>
+      <p class="text-xs text-slate-500">Semester {{ semester }}</p>
+    </div>
+    <div class="overflow-x-auto">
+      <table class="w-full text-sm text-left">
+        <thead class="bg-slate-50 text-slate-500 uppercase text-xs">
+          <tr>
+            <th class="px-6 py-4">Kode</th>
+            <th class="px-6 py-4">Mata Kuliah</th>
+            <th class="px-6 py-4 text-center">SKS</th>
+            <th class="px-6 py-4 text-center">Kelas</th>
+            <th class="px-6 py-4">Dosen</th>
+            <th class="px-6 py-4 text-center">Aksi</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-100">
+          {% for it in items %}
+            <tr class="hover:bg-slate-50">
+              <td class="px-6 py-4 font-mono text-slate-500">{{ it.kelas.matkul.kode }}</td>
+              <td class="px-6 py-4 font-medium text-slate-800">{{ it.kelas.matkul.nama }}</td>
+              <td class="px-6 py-4 text-center">{{ it.kelas.matkul.sks }}</td>
+              <td class="px-6 py-4 text-center"><span class="bg-blue-50 text-blue-700 px-2 py-1 rounded text-xs font-bold">{{ it.kelas.nama_kelas }}</span></td>
+              <td class="px-6 py-4 text-slate-600">{{ it.kelas.dosen.user.get_full_name|default:it.kelas.dosen.user.username }}</td>
+              <td class="px-6 py-4 text-center">
+                <a href="{% url 'krs_hapus_item' it.id %}" onclick="return confirm('Hapus?')" class="text-red-500 hover:text-red-700 text-xs font-semibold border border-red-200 bg-red-50 px-3 py-1.5 rounded-lg">Hapus</a>
+              </td>
+            </tr>
+          {% empty %}
+            <tr><td colspan="6" class="px-6 py-4 text-center text-slate-500">Belum ambil mata kuliah.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+{% endblock %}

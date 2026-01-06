@@ -1,0 +1,88 @@
+{% extends "dosen/base.html" %}
+{% block title %}Dashboard Dosen - SIAKAD{% endblock %}
+{% block header_title %}Dashboard Dosen{% endblock %}
+{% block header_subtitle %}Semester {{ semester }}{% endblock %}
+{% block content %}
+  <div class="bg-gradient-to-r from-slate-900 to-slate-800 rounded-3xl p-8 text-white relative overflow-hidden shadow-xl">
+    <div class="absolute top-0 right-0 w-64 h-64 bg-white opacity-5 rounded-full blur-3xl -mr-16 -mt-16"></div>
+    <div class="relative z-10 flex flex-col md:flex-row justify-between items-start md:items-end gap-6">
+      <div>
+        <span class="inline-block py-1 px-3 rounded-full bg-white/20 text-xs font-medium mb-3 backdrop-blur-sm border border-white/10">Dosen</span>
+        <h1 class="text-3xl font-bold mb-2">Halo, {{ dosen.user.get_full_name|default:dosen.user.username }}! 👋</h1>
+        <p class="text-slate-200 text-sm">NIDN: {{ dosen.nidn }}</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+    <div class="bg-white p-6 rounded-2xl shadow-[0_2px_15px_rgb(0,0,0,0.04)] border border-slate-100 flex flex-col justify-between">
+      <div class="flex justify-between items-start mb-4">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Total Kelas Diampu</p>
+          <h3 class="text-3xl font-bold text-slate-800 mt-1">{{ total_kelas_diampu }}</h3>
+        </div>
+        <div class="p-2 bg-blue-50 text-blue-600 rounded-lg">
+          <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6l4 2"/></svg>
+        </div>
+      </div>
+    </div>
+    <div class="bg-white p-6 rounded-2xl shadow-[0_2px_15px_rgb(0,0,0,0.04)] border border-slate-100 flex flex-col justify-between">
+      <div class="flex justify-between items-start mb-4">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Total Mahasiswa</p>
+          <h3 class="text-3xl font-bold text-slate-800 mt-1">{{ total_mahasiswa }}</h3>
+        </div>
+        <div class="p-2 bg-emerald-50 text-emerald-600 rounded-lg">
+          <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
+        </div>
+      </div>
+    </div>
+    <div class="bg-white p-6 rounded-2xl shadow-[0_2px_15px_rgb(0,0,0,0.04)] border border-slate-100 flex flex-col justify-between">
+      <div class="flex justify-between items-start mb-4">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Kelas Belum Dinilai</p>
+          <h3 class="text-3xl font-bold text-slate-800 mt-1">{{ total_kelas_belum_dinilai }}</h3>
+        </div>
+        <div class="p-2 bg-orange-50 text-orange-600 rounded-lg">
+          <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+    <div class="px-6 py-5 border-b border-slate-100 flex justify-between items-center bg-slate-50/50">
+      <h3 class="font-bold text-slate-800">Kelas Terbaru</h3>
+    </div>
+    <div class="overflow-x-auto">
+      <table class="w-full text-sm text-left">
+        <thead class="text-xs text-slate-500 uppercase bg-slate-50">
+          <tr>
+            <th class="px-6 py-4 font-semibold">Matkul</th>
+            <th class="px-6 py-4 font-semibold">Kelas</th>
+            <th class="px-6 py-4 font-semibold text-center">Kuota</th>
+            <th class="px-6 py-4 font-semibold text-center">Terisi</th>
+            <th class="px-6 py-4 font-semibold text-center">% Nilai Terisi</th>
+            <th class="px-6 py-4 font-semibold text-center">Aksi</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-100">
+          {% for k in kelas_terbaru %}
+            <tr class="hover:bg-slate-50 transition-colors">
+              <td class="px-6 py-4">{{ k.kode }} - {{ k.nama_matkul }}</td>
+              <td class="px-6 py-4">{{ k.nama_kelas }}</td>
+              <td class="px-6 py-4 text-center">{{ k.kuota }}</td>
+              <td class="px-6 py-4 text-center">{{ k.terisi }}</td>
+              <td class="px-6 py-4 text-center">{{ k.persen_nilai_terisi }}%</td>
+              <td class="px-6 py-4 text-center">
+                <a class="inline-flex items-center px-3 py-1.5 bg-academic-600 text-white rounded-lg text-xs font-semibold hover:bg-academic-700 transition" href="{% url 'dosen_input_nilai' k.id %}">Input Nilai</a>
+              </td>
+            </tr>
+          {% empty %}
+            <tr><td colspan="6" class="px-6 py-4 text-center text-slate-500">Belum ada kelas diampu.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+{% endblock %}

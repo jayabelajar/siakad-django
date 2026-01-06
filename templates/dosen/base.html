@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}SIAKAD Dosen{% endblock %}</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Plus Jakarta Sans','sans-serif'] },
+          colors: { academic: {50:'#f0f9ff',100:'#e0f2fe',500:'#0ea5e9',600:'#0284c7',900:'#0c4a6e'} }
+        }
+      }
+    }
+  </script>
+  <style>
+    [x-cloak]{display:none!important;}
+    @keyframes fillBar{from{width:0%}}
+    .animate-fill{animation:fillBar 1.2s ease-out forwards;}
+  </style>
+  {% block extra_head %}{% endblock %}
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased">
+  <div class="md:hidden flex items-center justify-between bg-white shadow-sm px-4 py-3 sticky top-0 z-30">
+    <div class="font-bold text-xl text-academic-900">SIAKAD<span class="text-academic-500">.</span></div>
+    <button id="menu-toggle" class="text-slate-500">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </button>
+  </div>
+
+  <div id="sidebar-overlay" class="hidden fixed inset-0 bg-black/30 backdrop-blur-sm z-20 md:hidden"></div>
+
+  <div class="flex min-h-screen overflow-hidden">
+    <aside id="sidebar" class="fixed inset-y-0 left-0 z-30 w-64 bg-white border-r border-slate-200 transition-transform duration-300 -translate-x-full md:translate-x-0 md:fixed md:top-0 md:h-screen flex flex-col justify-between shadow-lg md:shadow-none">
+      <div>
+        <nav class="p-4 space-y-3">
+          <div class="pb-3 mb-3 border-b border-slate-200 flex items-center gap-2 text-academic-900 font-bold text-lg px-2">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-academic-50 text-academic-600">S</span>
+            <span>SIAKAD</span><span class="text-academic-500">.</span>
+          </div>
+          <a href="{% url 'dashboard_dosen' %}" class="flex items-center gap-3 px-4 py-3 rounded-xl font-medium transition-colors {% if request.resolver_match.url_name == 'dashboard_dosen' %}bg-academic-50 text-academic-600{% else %}text-slate-500 hover:bg-slate-50 hover:text-slate-800{% endif %}">
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
+            Dashboard
+          </a>
+          <a href="{% url 'dosen_kelas_saya' %}" class="flex items-center gap-3 px-4 py-3 rounded-xl font-medium transition-colors {% if request.resolver_match.url_name == 'dosen_kelas_saya' %}bg-academic-50 text-academic-600{% else %}text-slate-500 hover:bg-slate-50 hover:text-slate-800{% endif %}">
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5z" />
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l6.16-3.422A12.083 12.083 0 0118 12.08V17a1 1 0 01-.553.894L12 20l-5.447-2.106A1 1 0 016 17v-4.92c0-.226.038-.45.114-.662L12 14z" />
+            </svg>
+            Kelas Saya
+          </a>
+        </nav>
+      </div>
+      <div class="p-4 border-t border-slate-100">
+        <a href="{% url 'logout' %}" class="flex items-center gap-3 w-full px-4 py-2 text-red-500 hover:bg-red-50 rounded-lg transition-colors text-sm font-medium">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" /></svg>
+          Logout
+        </a>
+      </div>
+    </aside>
+
+    <main class="flex-1 bg-slate-50 md:ml-64 min-h-screen md:h-screen md:overflow-y-auto">
+      <header class="hidden md:flex items-center justify-between px-8 py-4 bg-white/80 backdrop-blur-sm border-b border-slate-200 sticky top-0 z-20">
+        <div>
+          <h2 class="text-lg font-bold text-slate-800">{% block header_title %}{% endblock %}</h2>
+          <p class="text-xs text-slate-500">{% block header_subtitle %}{% endblock %}</p>
+        </div>
+        <div class="flex items-center gap-3 pl-4 border-l border-slate-200">
+          <div class="text-right">
+            <p class="text-sm font-bold text-slate-700">{{ dosen.user.get_full_name|default:dosen.user.username }}</p>
+            <p class="text-xs text-slate-500">{{ dosen.nidn }}</p>
+          </div>
+          <div class="w-10 h-10 rounded-full bg-gradient-to-br from-academic-500 to-indigo-600 flex items-center justify-center text-white font-bold shadow-md">
+            {{ dosen.user.get_full_name|default:dosen.user.username|slice:":2"|upper }}
+          </div>
+        </div>
+      </header>
+
+      <div class="p-4 md:p-8 max-w-7xl mx-auto space-y-8">
+        {% block content %}{% endblock %}
+
+        <footer class="flex flex-col md:flex-row justify-between text-xs text-slate-400 pb-8 border-t border-slate-200 pt-4 text-center md:text-left">
+          <span>&copy; 2026 Sistem Informasi Akademik.</span>
+          <span class="md:text-right">Created by Tim SIAKAD</span>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function() {
+      const sidebar = document.getElementById("sidebar");
+      const overlay = document.getElementById("sidebar-overlay");
+      const toggleBtn = document.getElementById("menu-toggle");
+      if (sidebar && overlay && toggleBtn) {
+        function openSidebar() { sidebar.classList.remove("-translate-x-full"); overlay.classList.remove("hidden"); }
+        function closeSidebar() { sidebar.classList.add("-translate-x-full"); overlay.classList.add("hidden"); }
+        toggleBtn.addEventListener("click", () => {
+          const isHidden = sidebar.classList.contains("-translate-x-full");
+          if (isHidden) openSidebar(); else closeSidebar();
+        });
+        overlay.addEventListener("click", closeSidebar);
+      }
+    })();
+  </script>
+  {% block extra_script %}{% endblock %}
+</body>
+</html>

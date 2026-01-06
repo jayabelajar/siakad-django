@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>SIAKAD - Selamat Datang</title>
+  <style>
+    :root { --bg: #0f172a; --panel: #111827; --muted: #cbd5e1; --text: #e2e8f0; --primary: #2563eb; --secondary: #475569; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: Arial, sans-serif; background: var(--bg); color: var(--text); }
+    .hero { max-width: 960px; margin: 0 auto; padding: 64px 24px 48px; text-align: center; }
+    h1 { margin: 0 0 12px; font-size: 32px; }
+    p.lead { margin: 0 0 24px; color: var(--muted); }
+    .panels { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 24px; }
+    .card { background: var(--panel); padding: 16px; border-radius: 10px; border: 1px solid #1f2937; box-shadow: 0 10px 30px rgba(0,0,0,0.25); text-align: left; }
+    .card h3 { margin-top: 0; }
+    .btn { display: inline-block; padding: 10px 14px; border-radius: 8px; background: var(--primary); color: #fff; text-decoration: none; font-weight: 600; }
+    .btn.secondary { background: var(--secondary); }
+    ul { padding-left: 18px; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="hero">
+    <h1>SIAKAD</h1>
+    <p class="lead">Sistem Informasi Akademik untuk Dosen dan Mahasiswa. Kelola KRS, KHS, kelas, dan nilai dalam satu tempat.</p>
+    <div style="margin-bottom:20px;">
+      <a class="btn" href="{% url 'login_dosen' %}?next=/dosen/">Login Dosen</a>
+      <a class="btn secondary" href="{% url 'login_mahasiswa' %}?next=/mhs/">Login Mahasiswa</a>
+      <a class="btn secondary" href="/admin/">Login Admin</a>
+    </div>
+
+    <div class="panels">
+      <div class="card">
+        <h3>Mahasiswa</h3>
+        <ul>
+          <li>Dashboard ringkasan nilai dan SKS</li>
+          <li>Ambil / hapus KRS semester aktif</li>
+          <li>Lihat KHS (IPS &amp; IPK)</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Dosen</h3>
+        <ul>
+          <li>Dashboard kelas diampu dan progres nilai</li>
+          <li>Daftar kelas per semester aktif</li>
+          <li>Input nilai mahasiswa per kelas</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Admin</h3>
+        <ul>
+          <li>Kelola data master via Django admin</li>
+          <li>Atur semester aktif, matkul, kelas</li>
+          <li>Kelola akun dosen/mahasiswa</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

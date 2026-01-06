@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <style>
+    body { font-family: sans-serif; font-size: 12px; color: #1f2937; }
+    h2 { margin: 0 0 8px 0; }
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+    th, td { border: 1px solid #cbd5e1; padding: 6px 8px; text-align: left; }
+    th { background: #e2e8f0; text-transform: uppercase; font-size: 11px; }
+    .meta { margin-bottom: 12px; }
+  </style>
+</head>
+<body>
+  <h2>Kartu Hasil Studi</h2>
+  <div class="meta">
+    <div><strong>Nama</strong>: {{ mahasiswa.user.get_full_name|default:mahasiswa.user.username }}</div>
+    <div><strong>NIM</strong>: {{ mahasiswa.nim }}</div>
+    <div><strong>Semester</strong>: {{ semester }}</div>
+    <div><strong>IPS</strong>: {{ ips }} | <strong>IPK</strong>: {{ ipk }}</div>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Kode</th>
+        <th>Mata Kuliah</th>
+        <th>SKS</th>
+        <th>Nilai Angka</th>
+        <th>Nilai Huruf</th>
+        <th>Bobot</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for it in items %}
+        <tr>
+          <td>{{ it.kelas.matkul.kode }}</td>
+          <td>{{ it.kelas.matkul.nama }}</td>
+          <td>{{ it.kelas.matkul.sks }}</td>
+          <td>{% if it.nilai %}{{ it.nilai.nilai_angka }}{% else %}-{% endif %}</td>
+          <td>{% if it.nilai %}{{ it.nilai.nilai_huruf }}{% else %}-{% endif %}</td>
+          <td>{% if it.nilai %}{{ it.nilai.bobot }}{% else %}-{% endif %}</td>
+        </tr>
+      {% empty %}
+        <tr><td colspan="6">Belum ada data.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</body>
+</html>

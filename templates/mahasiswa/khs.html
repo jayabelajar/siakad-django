@@ -1,0 +1,76 @@
+{% extends "mahasiswa/base.html" %}
+{% block title %}KHS & Nilai - SIAKAD{% endblock %}
+{% block header_title %}Kartu Hasil Studi{% endblock %}
+{% block header_subtitle %}Semester {{ semester }}{% endblock %}
+{% block content %}
+  <nav class="flex items-center gap-2 text-sm text-slate-500 mb-4">
+    <a href="{% url 'dashboard_mahasiswa' %}" class="hover:text-academic-600">Home</a>
+    <span>/</span>
+    <span class="text-slate-700 font-medium">KHS & Nilai</span>
+  </nav>
+
+  <form method="get" class="bg-white p-4 rounded-xl border border-slate-200 flex flex-col md:flex-row md:items-center gap-3">
+    <div class="flex-1">
+      <label for="semester_id" class="text-xs font-semibold text-slate-500 uppercase">Pilih Semester</label>
+      <select id="semester_id" name="semester_id" class="w-full mt-1 px-3 py-2 rounded-lg border border-slate-200 bg-slate-50 focus:outline-none focus:ring-2 focus:ring-academic-500 text-sm">
+        {% for sem in semesters %}
+          <option value="{{ sem.id }}" {% if sem == semester %}selected{% endif %}>{{ sem }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <button class="px-4 py-2 bg-academic-600 text-white rounded-lg text-sm font-semibold hover:bg-academic-700 transition shadow-sm self-start md:self-auto">Terapkan</button>
+  </form>
+
+  {% if not krs %}
+    <div class="bg-yellow-50 border border-yellow-200 text-yellow-800 rounded-xl px-4 py-3 text-sm">KRS semester ini belum dibuat.</div>
+  {% else %}
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+      <div class="bg-white p-4 rounded-xl border border-slate-200 text-center">
+        <p class="text-xs text-slate-500 uppercase">IPS</p>
+        <p class="text-2xl font-bold text-academic-600">{{ ips }}</p>
+      </div>
+      <div class="bg-white p-4 rounded-xl border border-slate-200 text-center">
+        <p class="text-xs text-slate-500 uppercase">IPK</p>
+        <p class="text-2xl font-bold text-slate-800">{{ ipk }}</p>
+      </div>
+      <div class="bg-white p-4 rounded-xl border border-slate-200 text-center">
+        <p class="text-xs text-slate-500 uppercase">SKS Semester</p>
+        <p class="text-2xl font-bold text-emerald-600">{{ items|length|default:0 }}</p>
+      </div>
+      <div class="bg-white p-4 rounded-xl border border-slate-200 text-center">
+        <p class="text-xs text-slate-500 uppercase">Semester</p>
+        <p class="text-2xl font-bold text-orange-500">{{ semester }}</p>
+      </div>
+    </div>
+
+    <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+      <table class="w-full text-sm text-left">
+        <thead class="bg-slate-100 text-slate-600 font-semibold">
+          <tr>
+            <th class="px-6 py-4">Kode</th>
+            <th class="px-6 py-4">Mata Kuliah</th>
+            <th class="px-6 py-4 text-center">SKS</th>
+            <th class="px-6 py-4 text-center">Nilai Angka</th>
+            <th class="px-6 py-4 text-center">Nilai Huruf</th>
+            <th class="px-6 py-4 text-center">Bobot</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-100">
+          {% for it in items %}
+            <tr class="hover:bg-slate-50">
+              <td class="px-6 py-4 font-mono text-slate-500">{{ it.kelas.matkul.kode }}</td>
+              <td class="px-6 py-4 font-medium">{{ it.kelas.matkul.nama }}</td>
+              <td class="px-6 py-4 text-center">{{ it.kelas.matkul.sks }}</td>
+              <td class="px-6 py-4 text-center">{% if it.nilai %}{{ it.nilai.nilai_angka }}{% else %}-{% endif %}</td>
+              <td class="px-6 py-4 text-center">{% if it.nilai %}<span class="text-emerald-600 font-bold">{{ it.nilai.nilai_huruf }}</span>{% else %}-{% endif %}</td>
+              <td class="px-6 py-4 text-center">{% if it.nilai %}{{ it.nilai.bobot }}{% else %}-{% endif %}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <div class="flex justify-end">
+      <a href="{% url 'khs_print' %}?semester_id={{ semester.id }}" target="_blank" rel="noopener" class="mt-3 px-4 py-2 bg-academic-600 text-white rounded-lg text-xs font-semibold hover:bg-academic-700 transition shadow-sm">Cetak (PDF)</a>
+    </div>
+  {% endif %}
+{% endblock %}

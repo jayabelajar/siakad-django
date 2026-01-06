@@ -1,0 +1,32 @@
+{% extends "admin/base_site.html" %}
+
+{% block extrastyle %}
+  <style>
+    .landing-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-top: 16px; }
+    .option-card { background: #fff; border: 1px solid #dfe2e5; border-radius: 4px; padding: 14px; box-shadow: 0 1px 2px rgba(0,0,0,0.04); }
+    .option-card h3 { margin-top: 0; }
+    .option-card p { margin: 6px 0 12px 0; }
+    .btn { display: inline-block; padding: 8px 12px; background: #0b5ed7; color: #fff; text-decoration: none; border-radius: 4px; }
+  </style>
+{% endblock %}
+
+{% block content %}
+  <div id="content-main">
+    <div class="module">
+      <h2>Selamat datang di SIAKAD</h2>
+      <p>Pilih role untuk masuk:</p>
+      <div class="landing-options">
+        <div class="option-card">
+          <h3>Dosen</h3>
+          <p>Masuk ke dashboard dosen untuk melihat kelas dan input nilai.</p>
+          <a class="btn" href="/accounts/login/?next=/dosen/">Login Dosen</a>
+        </div>
+        <div class="option-card">
+          <h3>Mahasiswa</h3>
+          <p>Masuk ke dashboard mahasiswa untuk akses KRS, KHS, dan ringkasan nilai.</p>
+          <a class="btn" href="/accounts/login/?next=/mhs/">Login Mahasiswa</a>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock %}

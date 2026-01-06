@@ -1,0 +1,84 @@
+{% extends "admin/base_site.html" %}
+
+{% block extrastyle %}
+  <style>
+    .metric-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin: 12px 0; }
+    .metric-card { background: #fff; border: 1px solid #dfe2e5; padding: 12px 14px; border-radius: 4px; box-shadow: 0 1px 2px rgba(0,0,0,0.04); }
+    .metric-card .label { color: #555; font-size: 12px; text-transform: uppercase; letter-spacing: .5px; }
+    .metric-card .value { font-size: 22px; margin-top: 4px; }
+    table.matkul { width: 100%; border-collapse: collapse; }
+    table.matkul th, table.matkul td { padding: 8px 10px; border-bottom: 1px solid #e5e5e5; text-align: left; }
+    table.matkul th { background: #f5f5f5; text-transform: uppercase; font-size: 12px; letter-spacing: .5px; }
+    .quick-links a { margin-right: 10px; }
+  </style>
+{% endblock %}
+
+{% block content %}
+  <div id="content-main">
+    <div class="module">
+      <h2>Dashboard Mahasiswa</h2>
+      <p>
+        Nama: {{ mahasiswa.user.get_full_name|default:mahasiswa.user.username }}<br>
+        NIM: {{ mahasiswa.nim }}<br>
+        Prodi: {{ mahasiswa.prodi }}<br>
+        Angkatan: {{ mahasiswa.angkatan }}<br>
+        Semester aktif: <strong>{{ semester }}</strong>
+      </p>
+      <div class="quick-links">
+        <a href="{% url 'krs_saya' %}">Ke KRS</a> |
+        <a href="{% url 'khs_saya' %}">Ke KHS</a>
+      </div>
+    </div>
+
+    <div class="metric-cards">
+      <div class="metric-card">
+        <div class="label">Total SKS / Batas</div>
+        <div class="value">{{ total_sks }} / {{ batas_sks }}</div>
+      </div>
+      <div class="metric-card">
+        <div class="label">Matkul diambil</div>
+        <div class="value">{{ jumlah_matkul_diambil }}</div>
+      </div>
+      <div class="metric-card">
+        <div class="label">% Nilai masuk</div>
+        <div class="value">{{ persen_sudah_dinilai|floatformat:2 }}%</div>
+      </div>
+      <div class="metric-card">
+        <div class="label">IPS / IPK</div>
+        <div class="value">{{ ips }} / {{ ipk }}</div>
+      </div>
+    </div>
+
+    <div class="module">
+      <h2>Matkul semester ini</h2>
+      {% if matkul_semester_ini %}
+        <table class="matkul">
+          <thead>
+            <tr>
+              <th>Kode</th>
+              <th>Matkul</th>
+              <th>SKS</th>
+              <th>Kelas</th>
+              <th>Dosen</th>
+              <th>Nilai</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for m in matkul_semester_ini %}
+              <tr>
+                <td>{{ m.kode }}</td>
+                <td>{{ m.nama }}</td>
+                <td>{{ m.sks }}</td>
+                <td>{{ m.kelas }}</td>
+                <td>{{ m.dosen }}</td>
+                <td>{{ m.nilai }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      {% else %}
+        <p>Belum ada KRS atau belum ada mata kuliah diambil untuk semester ini.</p>
+      {% endif %}
+    </div>
+  </div>
+{% endblock %}

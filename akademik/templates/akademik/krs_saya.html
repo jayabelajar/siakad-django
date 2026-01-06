@@ -1,0 +1,72 @@
+{% extends "admin/base_site.html" %}
+
+{% block extrastyle %}
+  <style>
+    .form-section { margin: 12px 0; }
+    table.listing { width: 100%; border-collapse: collapse; }
+    table.listing th, table.listing td { padding: 8px 10px; border-bottom: 1px solid #e5e5e5; text-align: left; }
+    table.listing th { background: #f5f5f5; text-transform: uppercase; font-size: 12px; letter-spacing: .5px; }
+    .error { color: #b94a48; }
+  </style>
+{% endblock %}
+
+{% block content %}
+  <div id="content-main">
+    <div class="module">
+      <h2>KRS Saya - {{ semester }}</h2>
+      {% if error %}
+        <p class="error">{{ error }}</p>
+      {% endif %}
+      <p>Total SKS: <strong>{{ krs.total_sks }}</strong> / Batas: <strong>{{ krs.batas_sks }}</strong></p>
+
+      <form method="post" class="form-section">
+        {% csrf_token %}
+        <label for="kelas_id">Pilih kelas</label><br>
+        <select id="kelas_id" name="kelas_id" required>
+          {% for k in kelas_list %}
+            <option value="{{ k.id }}">
+              {{ k.matkul.kode }} - {{ k.matkul.nama }} ({{ k.matkul.sks }} SKS)
+              | Kelas {{ k.nama_kelas }}
+              | Kuota: {{ k.kuota }} | Terisi: {{ k.terisi }} | Sisa: {{ k.sisa_kuota }}
+            </option>
+          {% endfor %}
+        </select>
+        <button type="submit">Ambil</button>
+      </form>
+    </div>
+
+    <div class="module">
+      <h2>Mata Kuliah Diambil</h2>
+      {% if items %}
+        <table class="listing">
+          <thead>
+            <tr>
+              <th>Kode</th>
+              <th>Matkul</th>
+              <th>SKS</th>
+              <th>Kelas</th>
+              <th>Dosen</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for it in items %}
+              <tr>
+                <td>{{ it.kelas.matkul.kode }}</td>
+                <td>{{ it.kelas.matkul.nama }}</td>
+                <td>{{ it.kelas.matkul.sks }}</td>
+                <td>{{ it.kelas.nama_kelas }}</td>
+                <td>{{ it.kelas.dosen.user.get_full_name|default:it.kelas.dosen.user.username }}</td>
+                <td><a href="{% url 'krs_hapus_item' it.id %}" onclick="return confirm('Hapus?')">Hapus</a></td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      {% else %}
+        <p>Belum ambil mata kuliah.</p>
+      {% endif %}
+    </div>
+
+    <p><a href="{% url 'khs_saya' %}">Lihat KHS</a></p>
+  </div>
+{% endblock %}

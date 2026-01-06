@@ -1,0 +1,126 @@
+{% extends "mahasiswa/base.html" %}
+{% block title %}Dashboard Mahasiswa - SIAKAD{% endblock %}
+{% block header_title %}Dashboard{% endblock %}
+{% block header_subtitle %}Semester {{ semester }}{% endblock %}
+
+{% block content %}
+  <div class="bg-gradient-to-r from-slate-900 to-slate-800 rounded-3xl p-8 text-white relative overflow-hidden shadow-xl">
+    <div class="absolute top-0 right-0 w-64 h-64 bg-white opacity-5 rounded-full blur-3xl -mr-16 -mt-16"></div>
+    <div class="relative z-10 flex flex-col md:flex-row justify-between items-start md:items-end gap-6">
+      <div>
+        <span class="inline-block py-1 px-3 rounded-full bg-white/20 text-xs font-medium mb-3 backdrop-blur-sm border border-white/10">Mahasiswa Aktif</span>
+        <h1 class="text-3xl font-bold mb-2">Halo, {{ mahasiswa.user.get_full_name|default:mahasiswa.user.username }}!</h1>
+        <p class="text-slate-300 max-w-xl text-sm leading-relaxed">
+          {{ mahasiswa.prodi }} • Angkatan {{ mahasiswa.angkatan }}
+        </p>
+      </div>
+      <div class="flex gap-3">
+        <a href="{% url 'krs_saya' %}" class="px-5 py-2.5 bg-white text-slate-900 rounded-xl font-semibold text-sm hover:bg-slate-100 transition shadow-lg flex items-center gap-2">
+          Isi KRS
+        </a>
+        <a href="{% url 'khs_saya' %}" class="px-5 py-2.5 bg-white/10 text-white border border-white/20 rounded-xl font-semibold text-sm hover:bg-white/20 transition flex items-center gap-2">
+          Lihat KHS
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+    <div class="bg-white p-6 rounded-2xl shadow-[0_2px_15px_rgb(0,0,0,0.04)] border border-slate-100 flex flex-col justify-between">
+      <div class="flex justify-between items-start mb-4">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">IPK Kumulatif</p>
+          <h3 class="text-3xl font-bold text-slate-800 mt-1">{{ ipk }}</h3>
+        </div>
+        <div class="p-2 bg-emerald-50 text-emerald-600 rounded-lg">
+          <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+        </div>
+      </div>
+      <p class="text-xs text-slate-500">IPS Semester Aktif: <span class="font-bold text-slate-700">{{ ips }}</span></p>
+    </div>
+
+    <div class="bg-white p-6 rounded-2xl shadow-[0_2px_15px_rgb(0,0,0,0.04)] border border-slate-100 flex flex-col justify-between">
+      <div class="flex justify-between items-start mb-2">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Total SKS</p>
+          <h3 class="text-3xl font-bold text-slate-800 mt-1">{{ total_sks }} <span class="text-base font-normal text-slate-400">/ {{ batas_sks }}</span></h3>
+        </div>
+        <div class="p-2 bg-blue-50 text-blue-600 rounded-lg">
+          <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
+        </div>
+      </div>
+      <div class="w-full bg-slate-100 rounded-full h-2 mt-2">
+        <div class="bg-blue-500 h-2 rounded-full animate-fill" style="width:{% widthratio total_sks batas_sks 100 %}%;"></div>
+      </div>
+    </div>
+
+    <div class="bg-white p-6 rounded-2xl shadow-[0_2px_15px_rgb(0,0,0,0.04)] border border-slate-100 flex flex-col justify-between">
+      <div class="flex justify-between items-start mb-4">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Matkul Diambil</p>
+          <h3 class="text-3xl font-bold text-slate-800 mt-1">{{ jumlah_matkul_diambil }}</h3>
+        </div>
+        <div class="p-2 bg-purple-50 text-purple-600 rounded-lg">
+          <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" /></svg>
+        </div>
+      </div>
+      <p class="text-xs text-slate-500">Status: <span class="text-emerald-600 font-medium">{{ semester }}</span></p>
+    </div>
+
+    <div class="bg-white p-6 rounded-2xl shadow-[0_2px_15px_rgb(0,0,0,0.04)] border border-slate-100 flex flex-col justify-between">
+      <div class="flex justify-between items-start mb-2">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">% Nilai Masuk</p>
+          <h3 class="text-3xl font-bold text-slate-800 mt-1">{{ persen_sudah_dinilai }}%</h3>
+        </div>
+        <div class="p-2 bg-orange-50 text-orange-600 rounded-lg">
+          <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" /></svg>
+        </div>
+      </div>
+      <div class="w-full bg-slate-100 rounded-full h-2 mt-2">
+        <div class="bg-orange-400 h-2 rounded-full animate-fill" style="width: {{ persen_sudah_dinilai }}%;"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+    <div class="px-6 py-5 border-b border-slate-100 flex justify-between items-center bg-slate-50/50">
+      <h3 class="font-bold text-slate-800">Mata Kuliah Semester Ini</h3>
+      <a href="{% url 'krs_saya' %}" class="text-xs font-medium text-academic-600 hover:text-academic-800">Kelola KRS</a>
+    </div>
+    <div class="overflow-x-auto">
+      <table class="w-full text-sm text-left">
+        <thead class="text-xs text-slate-500 uppercase bg-slate-50">
+          <tr>
+            <th scope="col" class="px-6 py-4 font-semibold">Kode</th>
+            <th scope="col" class="px-6 py-4 font-semibold">Mata Kuliah</th>
+            <th scope="col" class="px-6 py-4 font-semibold text-center">SKS</th>
+            <th scope="col" class="px-6 py-4 font-semibold text-center">Kelas</th>
+            <th scope="col" class="px-6 py-4 font-semibold">Dosen</th>
+            <th scope="col" class="px-6 py-4 font-semibold text-center">Nilai</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-100">
+          {% for m in matkul_semester_ini %}
+            <tr class="hover:bg-slate-50 transition-colors">
+              <td class="px-6 py-4 font-mono text-slate-500">{{ m.kode }}</td>
+              <td class="px-6 py-4 font-medium text-slate-900">{{ m.nama }}</td>
+              <td class="px-6 py-4 text-center">{{ m.sks }}</td>
+              <td class="px-6 py-4 text-center"><span class="bg-blue-50 text-blue-700 py-1 px-2 rounded-md text-xs font-bold">{{ m.kelas }}</span></td>
+              <td class="px-6 py-4 text-slate-600">{{ m.dosen }}</td>
+              <td class="px-6 py-4 text-center">
+                {% if m.nilai and m.nilai != "-" %}
+                  <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-100 text-emerald-800">{{ m.nilai }}</span>
+                {% else %}
+                  <span class="text-slate-300 font-bold">-</span>
+                {% endif %}
+              </td>
+            </tr>
+          {% empty %}
+            <tr><td colspan="6" class="px-6 py-4 text-center text-slate-500">Belum ada KRS atau belum ada mata kuliah diambil.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+{% endblock %}

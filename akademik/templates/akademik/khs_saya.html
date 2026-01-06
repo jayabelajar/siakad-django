@@ -1,0 +1,53 @@
+{% extends "admin/base_site.html" %}
+
+{% block extrastyle %}
+  <style>
+    table.khs { width: 100%; border-collapse: collapse; }
+    table.khs th, table.khs td { padding: 8px 10px; border-bottom: 1px solid #e5e5e5; text-align: left; }
+    table.khs th { background: #f5f5f5; text-transform: uppercase; font-size: 12px; letter-spacing: .5px; }
+  </style>
+{% endblock %}
+
+{% block content %}
+  <div id="content-main">
+    <div class="module">
+      <h2>KHS - {{ semester }}</h2>
+      {% if not krs %}
+        <p>KRS semester ini belum dibuat.</p>
+      {% else %}
+        <p>IPS: <b>{{ ips }}</b> | IPK: <b>{{ ipk }}</b></p>
+
+        <table class="khs">
+          <thead>
+            <tr>
+              <th>Kode</th>
+              <th>Mata Kuliah</th>
+              <th>SKS</th>
+              <th>Nilai</th>
+              <th>Bobot</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for it in items %}
+              <tr>
+                <td>{{ it.kelas.matkul.kode }}</td>
+                <td>{{ it.kelas.matkul.nama }}</td>
+                <td>{{ it.kelas.matkul.sks }}</td>
+                <td>
+                  {% if it.nilai %}
+                    {{ it.nilai.nilai_huruf }} ({{ it.nilai.nilai_angka }})
+                  {% else %}
+                    -
+                  {% endif %}
+                </td>
+                <td>{% if it.nilai %}{{ it.nilai.bobot }}{% else %}-{% endif %}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      {% endif %}
+    </div>
+
+    <p><a href="{% url 'krs_saya' %}">Kembali ke KRS</a></p>
+  </div>
+{% endblock %}

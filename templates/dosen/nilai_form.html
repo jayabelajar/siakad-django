@@ -1,0 +1,56 @@
+{% extends "dosen/base.html" %}
+{% block title %}Input Nilai - SIAKAD{% endblock %}
+{% block header_title %}Input Nilai{% endblock %}
+{% block header_subtitle %}{{ kelas.matkul.kode }} - {{ kelas.matkul.nama }} | Kelas {{ kelas.nama_kelas }}{% endblock %}
+{% block content %}
+  <nav class="flex items-center gap-2 text-sm text-slate-500 mb-4">
+    <a href="{% url 'dashboard_dosen' %}" class="hover:text-academic-600">Home</a>
+    <span>/</span>
+    <a href="{% url 'dosen_kelas_saya' %}" class="hover:text-academic-600">Kelas Saya</a>
+    <span>/</span>
+    <span class="text-slate-700 font-semibold">Input Nilai</span>
+  </nav>
+
+  <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+    <div class="px-6 py-4 border-b border-slate-100 bg-slate-50/50">
+      <h3 class="font-bold text-slate-800">Mahasiswa</h3>
+    </div>
+    <form method="post">
+      {% csrf_token %}
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm text-left">
+          <thead class="bg-slate-50 text-slate-500 uppercase text-xs">
+            <tr>
+              <th class="px-6 py-4">NIM</th>
+              <th class="px-6 py-4">Nama</th>
+              <th class="px-6 py-4 text-center">Nilai Angka</th>
+              <th class="px-6 py-4 text-center">Nilai Huruf</th>
+              <th class="px-6 py-4 text-center">Bobot</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100">
+            {% for it in items %}
+              <tr class="hover:bg-slate-50">
+                <td class="px-6 py-4">{{ it.krs.mahasiswa.nim }}</td>
+                <td class="px-6 py-4">{{ it.krs.mahasiswa.user.get_full_name|default:it.krs.mahasiswa.user.username }}</td>
+                <td class="px-6 py-4 text-center">
+                  <input type="number" step="0.01" min="0" max="100"
+                         name="nilai_{{ it.id }}"
+                         value="{% if it.nilai %}{{ it.nilai.nilai_angka }}{% endif %}"
+                         class="w-24 px-2 py-1 border border-slate-200 rounded-md focus:outline-none focus:ring-2 focus:ring-academic-500 text-sm text-center">
+                </td>
+                <td class="px-6 py-4 text-center">{% if it.nilai %}{{ it.nilai.nilai_huruf }}{% else %}-{% endif %}</td>
+                <td class="px-6 py-4 text-center">{% if it.nilai %}{{ it.nilai.bobot }}{% else %}-{% endif %}</td>
+              </tr>
+            {% empty %}
+              <tr><td colspan="5" class="px-6 py-4 text-center text-slate-500">Belum ada mahasiswa yang ambil kelas ini.</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      <div class="px-6 py-4 bg-slate-50/50 border-t border-slate-100 flex justify-end">
+        <button class="px-4 py-2 bg-academic-600 text-white rounded-lg text-sm font-semibold hover:bg-academic-700 transition shadow-sm" type="submit">Simpan Nilai</button>
+      </div>
+    </form>
+  </div>
+{% endblock %}

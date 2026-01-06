@@ -1,0 +1,73 @@
+{% load roles %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>SIAKAD</title>
+  <style>
+    :root { --bg: #f6f7fb; --panel: #fff; --border: #e0e3ea; --text: #1f2933; --muted: #5f6b7a; --primary: #2563eb; --danger: #d32f2f; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: Arial, sans-serif; background: var(--bg); color: var(--text); }
+    a { color: var(--primary); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .layout { display: grid; grid-template-columns: 240px 1fr; min-height: 100vh; }
+    .sidebar { background: #0f172a; color: #e2e8f0; padding: 20px 16px; }
+    .sidebar h2 { margin: 0 0 12px 0; font-size: 18px; color: #fff; }
+    .sidebar .nav { list-style: none; padding: 0; margin: 0; }
+    .sidebar .nav li { margin-bottom: 8px; }
+    .sidebar .nav a { display: block; padding: 10px 12px; border-radius: 6px; color: #e2e8f0; background: rgba(255,255,255,0.04); }
+    .sidebar .nav a:hover { background: rgba(255,255,255,0.1); }
+    .sidebar .nav .logout { background: rgba(211,47,47,0.15); color: #ffcdd2; }
+    .topbar { background: var(--panel); border-bottom: 1px solid var(--border); padding: 14px 18px; display: flex; align-items: center; justify-content: space-between; }
+    .content { padding: 20px; }
+    .card { background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 16px; margin-bottom: 16px; box-shadow: 0 1px 2px rgba(0,0,0,0.03); }
+    .card h3 { margin-top: 0; }
+    .grid { display: grid; gap: 12px; }
+    .grid.cols-4 { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { background: #f1f5f9; text-transform: uppercase; font-size: 12px; letter-spacing: .5px; }
+    .muted { color: var(--muted); }
+    .btn { display: inline-block; padding: 8px 12px; border-radius: 6px; background: var(--primary); color: #fff; text-decoration: none; }
+    .btn.secondary { background: #475569; }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <h2>SIAKAD</h2>
+      <ul class="nav">
+        {% if request.user|has_role:"mahasiswa" %}
+          <li><a href="{% url 'dashboard_mahasiswa' %}">Dashboard</a></li>
+          <li><a href="{% url 'krs_saya' %}">KRS</a></li>
+          <li><a href="{% url 'khs_saya' %}">KHS</a></li>
+          <li><a class="logout" href="{% url 'logout' %}">Logout</a></li>
+        {% elif request.user|has_role:"dosen" %}
+          <li><a href="{% url 'dashboard_dosen' %}">Dashboard</a></li>
+          <li><a href="{% url 'dosen_kelas_saya' %}">Kelas Saya</a></li>
+          <li><a class="logout" href="{% url 'logout' %}">Logout</a></li>
+        {% else %}
+          <li><a href="{% url 'login' %}">Login</a></li>
+        {% endif %}
+      </ul>
+    </aside>
+    <main>
+      <div class="topbar">
+        <div>
+          <strong>{% block page_title %}{% endblock %}</strong>
+        </div>
+        <div class="muted">
+          {% if request.user.is_authenticated %}
+            {{ request.user.get_full_name|default:request.user.username }}
+          {% else %}
+            Tamu
+          {% endif %}
+        </div>
+      </div>
+      <div class="content">
+        {% block content %}{% endblock %}
+      </div>
+    </main>
+  </div>
+</body>
+</html>
